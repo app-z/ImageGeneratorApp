@@ -6,6 +6,10 @@
 Стек: Kotlin Multiplatform + Compose Multiplatform (Material 3), Clean Architecture + MVVM/MVI,
 Koin, Ktor Client + kotlinx.serialization, JetBrains Compose Navigation, Coil 3, Plus Jakarta Sans.
 
+## Скриншот
+
+![Screenshot](img/Screenshot1.png)
+
 ## MainFlow (экраны из макета)
 
 1. **Onboarding** — «Bring your **Ideas** to Life», мозаика, кнопка **Get Started**.
