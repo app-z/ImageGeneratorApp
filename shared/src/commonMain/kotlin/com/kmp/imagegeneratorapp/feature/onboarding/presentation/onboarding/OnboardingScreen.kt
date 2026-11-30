@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -93,7 +94,7 @@ fun OnboardingScreen(
         )
     }
 
-    Box(modifier = modifier.fillMaxSize().background(GeniPicColors.OnboardingBackground)) {
+    Box(modifier = modifier.fillMaxSize().background(GeniPicColors.OnboardingBackground).statusBarsPadding()) {
         Column(Modifier.fillMaxSize()) {
             Spacer(Modifier.height(72.dp))
             // "Bring your Ideas to Life", слово "Ideas" розовым
