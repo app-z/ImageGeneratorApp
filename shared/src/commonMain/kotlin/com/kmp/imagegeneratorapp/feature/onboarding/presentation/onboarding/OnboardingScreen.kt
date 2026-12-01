@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,7 +23,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -42,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.kmp.imagegeneratorapp.core.theme.GeniPicColors
 import com.kmp.imagegeneratorapp.core.ui.AppIcon
 import com.kmp.imagegeneratorapp.core.ui.AppIcons
+import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
 import com.kmp.imagegeneratorapp.feature.onboarding.presentation.onboarding.OnboardingContract.OnboardingEffect
 import com.kmp.imagegeneratorapp.feature.onboarding.presentation.onboarding.OnboardingContract.OnboardingEvent
 import com.kmp.imagegeneratorapp.feature.onboarding.presentation.onboarding.OnboardingContract.OnboardingUiState
@@ -58,7 +57,6 @@ import imagegeneratorapp.shared.generated.resources.onb_09
 import imagegeneratorapp.shared.generated.resources.onb_10
 import imagegeneratorapp.shared.generated.resources.onb_11
 import imagegeneratorapp.shared.generated.resources.onb_12
-import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -67,11 +65,9 @@ fun OnboardingRoute(
     viewModel: OnboardingViewModel = koinViewModel(),
     onNavigateToHome: () -> Unit,
 ) {
-    LaunchedEffect(viewModel) {
-        viewModel.effects.collectLatest { effect ->
-            when (effect) {
-                OnboardingEffect.NavigateToHome -> onNavigateToHome()
-            }
+    ObserveAsEvents(flow = viewModel.effects) { effect ->
+        when (effect) {
+            OnboardingEffect.NavigateToHome -> onNavigateToHome()
         }
     }
     val state by viewModel.state.collectAsState()
@@ -96,7 +92,6 @@ fun OnboardingScreen(
 
     Box(modifier = modifier.fillMaxSize().background(GeniPicColors.OnboardingBackground).statusBarsPadding()) {
         Column(Modifier.fillMaxSize()) {
-            Spacer(Modifier.height(72.dp))
             // "Bring your Ideas to Life", слово "Ideas" розовым
             Text(
                 text = buildAnnotatedString {
@@ -107,12 +102,11 @@ fun OnboardingScreen(
                 style = MaterialTheme.typography.displayLarge.copy(textAlign = TextAlign.Center),
                 color = GeniPicColors.OnSurface,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 40.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 72.dp).padding(horizontal = 40.dp),
             )
-            Spacer(Modifier.height(28.dp))
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 28.dp),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),

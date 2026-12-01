@@ -51,6 +51,7 @@ import com.kmp.imagegeneratorapp.core.ui.GeniPicBottomBar
 import com.kmp.imagegeneratorapp.core.ui.BottomNavItem
 import com.kmp.imagegeneratorapp.core.ui.GeniPicScaffold
 import com.kmp.imagegeneratorapp.core.ui.GeniPicTopBar
+import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateEffect
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateEvent
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateUiState
@@ -136,9 +137,9 @@ fun GenerateScreen(
             style = MaterialTheme.typography.titleLarge,
             color = GeniPicColors.OnSurface,
         )
-        Spacer(Modifier.height(12.dp))
         Box(
             modifier = Modifier
+                .padding(top = 12.dp)
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = 120.dp)
                 .clip(RoundedCornerShape(13.dp))
@@ -173,46 +174,39 @@ fun GenerateScreen(
                     ),
                     textStyle = MaterialTheme.typography.bodyMedium,
                 )
-                Spacer(Modifier.height(4.dp))
                 AppIcon(
                     icon = AppIcons.NoStyle,
                     contentDescription = null,
                     tint = Color.Unspecified,
                     size = 18.dp,
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
         }
-
-        Spacer(Modifier.height(20.dp))
 
         // ---- Art Style ----
         Text(
             text = "Art Style",
             style = MaterialTheme.typography.titleLarge,
             color = GeniPicColors.OnSurface,
+            modifier = Modifier.padding(top = 20.dp),
         )
-        Spacer(Modifier.height(12.dp))
         ArtStyleSelector(
             selected = state.artStyle,
             onSelected = { onEvent(GenerateEvent.ArtStyleSelected(it)) },
         )
-
-        Spacer(Modifier.height(20.dp))
 
         // ---- Aspect Ration (как в макете) ----
         Text(
             text = "Aspect Ration",
             style = MaterialTheme.typography.titleLarge,
             color = GeniPicColors.OnSurface,
+            modifier = Modifier.padding(top = 20.dp),
         )
-        Spacer(Modifier.height(12.dp))
         AspectRatioSelector(
             selected = state.aspectRatio,
             onSelected = { onEvent(GenerateEvent.AspectRatioSelected(it)) },
         )
-
-        Spacer(Modifier.height(24.dp))
 
         // ---- Generate ----
         Button(
@@ -226,6 +220,7 @@ fun GenerateScreen(
             ),
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
+                .padding(top = 24.dp)
                 .fillMaxWidth()
                 .height(52.dp),
         ) {
@@ -250,7 +245,7 @@ fun GenerateScreen(
 private fun ArtStyleSelector(selected: ArtStyle, onSelected: (ArtStyle) -> Unit) {
     val styles = remember { ArtStyle.entries }
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         styles.forEach { style ->
@@ -284,13 +279,13 @@ private fun ArtStyleSelector(selected: ArtStyle, onSelected: (ArtStyle) -> Unit)
                         ArtStyle.ARTISTIC -> StylePreview(Res.drawable.style_artistic)
                     }
                 }
-                Spacer(Modifier.height(8.dp))
                 Text(
                     text = style.label,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
                     color = GeniPicColors.OnSurface,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
+                    modifier = Modifier.padding(top = 8.dp),
                 )
             }
         }
@@ -310,6 +305,7 @@ private fun StylePreview(drawable: org.jetbrains.compose.resources.DrawableResou
 @Composable
 private fun AspectRatioSelector(selected: AspectRatio, onSelected: (AspectRatio) -> Unit) {
     LazyRow(
+        modifier = Modifier.padding(top = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         contentPadding = PaddingValues(end = 8.dp),
     ) {

@@ -25,7 +25,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import com.kmp.imagegeneratorapp.core.theme.GeniPicColors
 import com.kmp.imagegeneratorapp.core.ui.GeniPicScaffold
 import com.kmp.imagegeneratorapp.core.ui.GeniPicTopBar
+import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
 import com.kmp.imagegeneratorapp.feature.discover.domain.model.DiscoverFilter
 import com.kmp.imagegeneratorapp.feature.discover.domain.model.DiscoverItem
 import com.kmp.imagegeneratorapp.feature.discover.presentation.discover.DiscoverContract.DiscoverEffect
@@ -49,7 +49,6 @@ import imagegeneratorapp.shared.generated.resources.Res
 import imagegeneratorapp.shared.generated.resources.discover_1
 import imagegeneratorapp.shared.generated.resources.discover_2
 import imagegeneratorapp.shared.generated.resources.discover_3
-import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -64,13 +63,11 @@ fun DiscoverRoute(
 ) {
     val snackbar = remember { SnackbarHostState() }
 
-    LaunchedEffect(viewModel) {
-        viewModel.effects.collectLatest { effect ->
-            when (effect) {
-                is DiscoverEffect.NavigateToHomeWithPrompt -> onNavigateToHomeWithPrompt(effect.prompt)
-                DiscoverEffect.NavigateToNotifications -> onNavigateToNotifications()
-                DiscoverEffect.NavigateToDiscover -> onNavigateToDiscover()
-            }
+    ObserveAsEvents(flow = viewModel.effects) { effect ->
+        when (effect) {
+            is DiscoverEffect.NavigateToHomeWithPrompt -> onNavigateToHomeWithPrompt(effect.prompt)
+            DiscoverEffect.NavigateToNotifications -> onNavigateToNotifications()
+            DiscoverEffect.NavigateToDiscover -> onNavigateToDiscover()
         }
     }
 
@@ -98,9 +95,9 @@ fun DiscoverScreen(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        Spacer(Modifier.height(8.dp))
         // Чипы фильтров из макета
         LazyRow(
+            modifier = Modifier.padding(top = 8.dp),
             contentPadding = PaddingValues(horizontal = 18.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -158,8 +155,7 @@ private fun DiscoverCard(item: DiscoverItem, onTry: () -> Unit) {
         }
         Column(Modifier.padding(16.dp)) {
             Text(text = item.author, style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = GeniPicColors.Caption)
-            Spacer(Modifier.height(4.dp))
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = item.prompt,
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Normal),

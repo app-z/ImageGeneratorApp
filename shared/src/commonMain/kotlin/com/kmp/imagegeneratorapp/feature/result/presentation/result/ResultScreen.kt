@@ -22,7 +22,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -40,11 +39,11 @@ import com.kmp.imagegeneratorapp.core.ui.AppIcons
 import com.kmp.imagegeneratorapp.core.ui.GeniPicScaffold
 import com.kmp.imagegeneratorapp.core.ui.GeniPicTopBar
 import com.kmp.imagegeneratorapp.core.ui.HeaderActionButton
+import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
 import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.GeneratedImage
 import com.kmp.imagegeneratorapp.feature.result.presentation.result.ResultContract.ResultEffect
 import com.kmp.imagegeneratorapp.feature.result.presentation.result.ResultContract.ResultEvent
 import com.kmp.imagegeneratorapp.feature.result.presentation.result.ResultContract.ResultUiState
-import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -59,15 +58,13 @@ fun ResultRoute(
 ) {
     val snackbar = remember { SnackbarHostState() }
 
-    LaunchedEffect(viewModel) {
-        viewModel.effects.collectLatest { effect ->
-            when (effect) {
-                is ResultEffect.ShowMessage -> snackbar.showSnackbar(effect.message)
-                is ResultEffect.ShareImage -> imageSharer.shareImage(effect.bytes, effect.fileName, effect.mimeType)
-                ResultEffect.NavigateBack -> onNavigateBack()
-                ResultEffect.NavigateToNotifications -> onNavigateToNotifications()
-                ResultEffect.NavigateToDiscover -> onNavigateToDiscover()
-            }
+    ObserveAsEvents(flow = viewModel.effects) { effect ->
+        when (effect) {
+            is ResultEffect.ShowMessage -> snackbar.showSnackbar(effect.message)
+            is ResultEffect.ShareImage -> imageSharer.shareImage(effect.bytes, effect.fileName, effect.mimeType)
+            ResultEffect.NavigateBack -> onNavigateBack()
+            ResultEffect.NavigateToNotifications -> onNavigateToNotifications()
+            ResultEffect.NavigateToDiscover -> onNavigateToDiscover()
         }
     }
 
@@ -116,13 +113,12 @@ fun ResultScreen(
         val image = state.image
         if (image != null) {
             GeneratedImageView(image = image, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(16.dp))
             PromptBox(text = image.fullPrompt)
-            Spacer(Modifier.height(24.dp))
             // Фиолетовая кнопка из макета: share-иконка + "Downland".
             // Тап по кнопке — скачивание; тап по иконке share — системный шеринг.
             Box(
                 modifier = Modifier
+                    .padding(top = 24.dp)
                     .fillMaxWidth()
                     .height(52.dp)
                     .clip(RoundedCornerShape(12.dp))
@@ -151,11 +147,11 @@ fun ResultScreen(
         } else if (state.isLoading) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         } else {
-            Spacer(Modifier.height(48.dp))
             Text(
                 text = state.error ?: "No image to show. Generate one first.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = GeniPicColors.Gray2,
+                modifier = Modifier.padding(top = 48.dp),
             )
         }
         Spacer(Modifier.height(24.dp))
@@ -187,6 +183,7 @@ private fun GeneratedImageView(image: GeneratedImage, modifier: Modifier = Modif
 private fun PromptBox(text: String) {
     Box(
         modifier = Modifier
+            .padding(top = 16.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(13.dp))
             .background(GeniPicColors.InputBackground)

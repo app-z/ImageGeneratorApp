@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -35,11 +33,11 @@ import com.kmp.imagegeneratorapp.core.ui.AppIcon
 import com.kmp.imagegeneratorapp.core.ui.AppIcons
 import com.kmp.imagegeneratorapp.core.ui.GeniPicScaffold
 import com.kmp.imagegeneratorapp.core.ui.GeniPicTopBar
+import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
 import com.kmp.imagegeneratorapp.feature.notifications.domain.model.NotificationItem
 import com.kmp.imagegeneratorapp.feature.notifications.presentation.notifications.NotificationsContract.NotificationsEffect
 import com.kmp.imagegeneratorapp.feature.notifications.presentation.notifications.NotificationsContract.NotificationsEvent
 import com.kmp.imagegeneratorapp.feature.notifications.presentation.notifications.NotificationsContract.NotificationsUiState
-import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -52,12 +50,10 @@ fun NotificationsRoute(
 ) {
     val snackbar = remember { SnackbarHostState() }
 
-    LaunchedEffect(viewModel) {
-        viewModel.effects.collectLatest { effect ->
-            when (effect) {
-                NotificationsEffect.NavigateToNotifications -> onNavigateToNotifications()
-                NotificationsEffect.NavigateToDiscover -> onNavigateToDiscover()
-            }
+    ObserveAsEvents(flow = viewModel.effects) { effect ->
+        when (effect) {
+            NotificationsEffect.NavigateToNotifications -> onNavigateToNotifications()
+            NotificationsEffect.NavigateToDiscover -> onNavigateToDiscover()
         }
     }
 
@@ -128,15 +124,14 @@ private fun NotificationRow(item: NotificationItem) {
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 13.sp),
                 color = GeniPicColors.OnSurface,
             )
-            Spacer(Modifier.height(2.dp))
             Text(
                 text = item.message,
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                 color = GeniPicColors.Caption,
+                modifier = Modifier.padding(top = 2.dp),
             )
             item.timeAgo?.let {
-                Spacer(Modifier.height(2.dp))
-                Text(text = it, style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = GeniPicColors.Caption)
+                Text(text = it, style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp), color = GeniPicColors.Caption, modifier = Modifier.padding(top = 2.dp))
             }
         }
     }

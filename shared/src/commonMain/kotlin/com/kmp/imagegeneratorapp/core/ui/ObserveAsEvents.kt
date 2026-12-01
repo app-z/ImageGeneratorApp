@@ -1,4 +1,4 @@
-package com.kmp.imagegeneratorapp.feature.generate.presentation.generate
+package com.kmp.imagegeneratorapp.core.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,8 +19,6 @@ fun <T> ObserveAsEvents(
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner.lifecycle, key1, key2, flow) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            // Main.immediate гарантирует, что событие из Channel не потеряется
-            // при быстрой смене состояний жизненного цикла
             withContext(Dispatchers.Main.immediate) {
                 flow.collect(onEvent)
             }
