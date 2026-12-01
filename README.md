@@ -10,6 +10,8 @@ Koin, Ktor Client + kotlinx.serialization, JetBrains Compose Navigation, Coil 3,
 
 ![Screenshot](img/Screenshot1.png)
 
+![Screenshot](img/Screenshot2.png)
+
 ## MainFlow (экраны из макета)
 
 1. **Onboarding** — «Bring your **Ideas** to Life», мозаика, кнопка **Get Started**.

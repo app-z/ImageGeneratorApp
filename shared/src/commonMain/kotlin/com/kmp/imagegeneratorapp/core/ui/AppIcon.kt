@@ -16,6 +16,7 @@ import imagegeneratorapp.shared.generated.resources.icon_forward
 import imagegeneratorapp.shared.generated.resources.icon_raphael
 import imagegeneratorapp.shared.generated.resources.icon_share
 import imagegeneratorapp.shared.generated.resources.nav_discovery
+import imagegeneratorapp.shared.generated.resources.nav_gallery
 import imagegeneratorapp.shared.generated.resources.nav_image
 import imagegeneratorapp.shared.generated.resources.nav_video
 import org.jetbrains.compose.resources.DrawableResource
@@ -26,6 +27,7 @@ object AppIcons {
     val Add: DrawableResource get() = Res.drawable.icon_add
     val Bell: DrawableResource get() = Res.drawable.icon_bell
     val Discovery: DrawableResource get() = Res.drawable.nav_discovery
+    val Gallery: DrawableResource get() = Res.drawable.nav_gallery
     val Image: DrawableResource get() = Res.drawable.nav_image
     val Video: DrawableResource get() = Res.drawable.nav_video
     val DownloadSquare: DrawableResource get() = Res.drawable.icon_download_square

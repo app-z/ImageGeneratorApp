@@ -1,6 +1,7 @@
 package com.kmp.imagegeneratorapp.core.di
 
 import com.kmp.imagegeneratorapp.feature.discover.di.discoverModule
+import com.kmp.imagegeneratorapp.feature.gallery.di.galleryModule
 import com.kmp.imagegeneratorapp.feature.generate.di.generateModule
 import com.kmp.imagegeneratorapp.feature.imagegeneration.di.imageGenerationModule
 import com.kmp.imagegeneratorapp.feature.notifications.di.notificationsModule
@@ -18,6 +19,7 @@ val appModule = module {
         resultModule,
         notificationsModule,
         discoverModule,
+        galleryModule,
         settingsModule,
     )
 }

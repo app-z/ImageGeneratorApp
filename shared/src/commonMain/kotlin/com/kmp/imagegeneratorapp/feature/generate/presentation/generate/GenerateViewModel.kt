@@ -2,6 +2,7 @@ package com.kmp.imagegeneratorapp.feature.generate.presentation.generate
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kmp.imagegeneratorapp.feature.gallery.domain.usecase.AddGeneratedImageUseCase
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateEffect
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateEvent
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateUiState
@@ -26,6 +27,7 @@ import kotlinx.coroutines.launch
 class GenerateViewModel(
     private val generateImageUseCase: GenerateImageUseCase,
     private val resultStore: GenerationResultStore,
+    private val addGeneratedImageUseCase: AddGeneratedImageUseCase,
     private val postNotificationUseCase: PostNotificationUseCase,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
@@ -75,6 +77,7 @@ class GenerateViewModel(
             result
                 .onSuccess { image ->
                     resultStore.set(image)
+                    addGeneratedImageUseCase(image)
                     postNotificationUseCase(
                         NotificationItem(
                             id = "gen_${image.bytes.size}_${image.prompt.hashCode()}",

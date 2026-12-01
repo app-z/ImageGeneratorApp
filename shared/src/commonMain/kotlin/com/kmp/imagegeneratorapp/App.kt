@@ -15,6 +15,7 @@ import com.kmp.imagegeneratorapp.core.ui.AppIcons
 import com.kmp.imagegeneratorapp.core.ui.BottomNavItem
 import com.kmp.imagegeneratorapp.core.ui.GeniPicBottomBar
 import com.kmp.imagegeneratorapp.feature.discover.presentation.discover.DiscoverRoute
+import com.kmp.imagegeneratorapp.feature.gallery.presentation.gallery.GalleryRoute
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateRoute
 import com.kmp.imagegeneratorapp.feature.notifications.presentation.notifications.NotificationsRoute
 import com.kmp.imagegeneratorapp.feature.onboarding.presentation.onboarding.OnboardingRoute
@@ -72,6 +73,16 @@ fun App() {
                 )
             }
 
+            composable(MainFlowRoute.GALLERY) {
+                GalleryRoute(
+                    onNavigateToHome = { navController.navigateSingleTop(MainFlowRoute.HOME) },
+                    onNavigateToNotifications = { navController.navigateSingleTop(MainFlowRoute.NOTIFICATIONS) },
+                    onNavigateToDiscover = { navController.navigateSingleTop(MainFlowRoute.DISCOVER) },
+                    onNavigateToSettings = { navController.navigateSingleTop(MainFlowRoute.SETTINGS) },
+                    bottomBar = { GeniPicBottomNav(navController, selected = MainFlowRoute.GALLERY) },
+                )
+            }
+
             composable(MainFlowRoute.NOTIFICATIONS) {
                 NotificationsRoute(
                     onNavigateToHome = { navController.navigateSingleTop(MainFlowRoute.HOME) },
@@ -107,6 +118,7 @@ fun App() {
 private val bottomNavItems = listOf(
     BottomNavItem(route = MainFlowRoute.HOME, icon = AppIcons.Image, contentDescription = "Home"),
     BottomNavItem(route = MainFlowRoute.DISCOVER, icon = AppIcons.Discovery, contentDescription = "Discover"),
+    BottomNavItem(route = MainFlowRoute.GALLERY, icon = AppIcons.Gallery, contentDescription = "Gallery"),
     BottomNavItem(route = MainFlowRoute.NOTIFICATIONS, icon = AppIcons.Bell, contentDescription = "Notifications"),
 )
 

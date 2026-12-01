@@ -9,6 +9,7 @@ object MainFlowRoute {
     const val RESULT = "result"
     const val NOTIFICATIONS = "notifications"
     const val DISCOVER = "discover"
+    const val GALLERY = "gallery"
     const val SETTINGS = "settings"
 
     const val HOME_PROMPT_ARG = "prompt"
