@@ -23,6 +23,8 @@ class ImageGenerationApi(
     private val apiKeyProvider: ApiKeyProvider,
     private val baseUrl: String = AppConfig.CLOUD_RU_BASE_URL,
     private val model: String = AppConfig.IMAGE_MODEL,
+    /** Текущее имя модели; по умолчанию фиксированное [model], в приложении — значение из настроек. */
+    private val modelProvider: () -> String = { model },
 ) {
     /** POST /chat/completions. @throws ImageGenerationApiException */
     suspend fun generateImage(fullPrompt: String): ChatCompletionResponseDto {
@@ -32,7 +34,7 @@ class ImageGenerationApi(
             header(HttpHeaders.Authorization, "Bearer ${apiKeyProvider.cloudRuApiKey}")
             setBody(
                 ChatCompletionRequestDto(
-                    model = model,
+                    model = modelProvider(),
                     messages = listOf(ChatMessageDto(role = "user", content = fullPrompt)),
                 )
             )

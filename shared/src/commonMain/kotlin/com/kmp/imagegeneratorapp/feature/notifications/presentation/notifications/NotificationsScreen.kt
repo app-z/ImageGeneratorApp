@@ -46,6 +46,7 @@ fun NotificationsRoute(
     onNavigateToHome: () -> Unit = {},
     onNavigateToNotifications: () -> Unit = {},
     onNavigateToDiscover: () -> Unit = {},
+    onNavigateToSettings: () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
 ) {
     val snackbar = remember { SnackbarHostState() }
@@ -65,6 +66,7 @@ fun NotificationsRoute(
                 title = "Notification",
                 onAddClick = onNavigateToHome,
                 onNotificationClick = { viewModel.onEvent(NotificationsEvent.NotificationClicked) },
+                onSettingsClick = onNavigateToSettings,
             )
         },
         bottomBar = bottomBar,

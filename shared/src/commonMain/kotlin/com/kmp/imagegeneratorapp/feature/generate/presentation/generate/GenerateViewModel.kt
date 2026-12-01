@@ -2,7 +2,6 @@ package com.kmp.imagegeneratorapp.feature.generate.presentation.generate
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kmp.imagegeneratorapp.core.config.ApiKeyProvider
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateEffect
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateEvent
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateUiState
@@ -12,6 +11,7 @@ import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.usecase.Generate
 import com.kmp.imagegeneratorapp.feature.notifications.domain.model.NotificationItem
 import com.kmp.imagegeneratorapp.feature.notifications.domain.model.NotificationType
 import com.kmp.imagegeneratorapp.feature.notifications.domain.usecase.PostNotificationUseCase
+import com.kmp.imagegeneratorapp.feature.settings.domain.repository.SettingsRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,16 +27,25 @@ class GenerateViewModel(
     private val generateImageUseCase: GenerateImageUseCase,
     private val resultStore: GenerationResultStore,
     private val postNotificationUseCase: PostNotificationUseCase,
-    apiKeyProvider: ApiKeyProvider,
+    settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
-        GenerateUiState(apiKeyMissing = !apiKeyProvider.hasKey)
+        GenerateUiState(apiKeyMissing = settingsRepository.cloudRuApiKeyFlow.value.isBlank())
     )
     val state: StateFlow<GenerateUiState> = _state.asStateFlow()
 
     private val _effects = Channel<GenerateEffect>(Channel.BUFFERED)
     val effects = _effects.receiveAsFlow()
+
+    init {
+        // Ключ может быть задан в Settings во время работы приложения.
+        viewModelScope.launch {
+            settingsRepository.cloudRuApiKeyFlow.collect { key ->
+                _state.update { it.copy(apiKeyMissing = key.isBlank()) }
+            }
+        }
+    }
 
     fun onEvent(event: GenerateEvent) {
         when (event) {

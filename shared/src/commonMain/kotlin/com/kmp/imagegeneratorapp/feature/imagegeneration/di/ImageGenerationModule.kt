@@ -1,6 +1,7 @@
 package com.kmp.imagegeneratorapp.feature.imagegeneration.di
 
 import com.kmp.imagegeneratorapp.feature.imagegeneration.data.remote.api.ImageGenerationApi
+import com.kmp.imagegeneratorapp.feature.settings.domain.repository.SettingsRepository
 import com.kmp.imagegeneratorapp.feature.imagegeneration.data.remote.api.createCloudRuHttpClient
 import com.kmp.imagegeneratorapp.feature.imagegeneration.data.repository.ImageRepositoryImpl
 import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.GenerationResultStore
@@ -14,7 +15,15 @@ import org.koin.dsl.module
 /** Koin-модуль фичи image-generation (см. skill kmp-feature, шаг 4). */
 val imageGenerationModule = module {
     single { createCloudRuHttpClient() }
-    single { ImageGenerationApi(client = get(), apiKeyProvider = get()) }
+    single {
+        val settingsRepository = get<SettingsRepository>()
+        ImageGenerationApi(
+            client = get(),
+            apiKeyProvider = get(),
+            // Имя модели (IMAGE_MODEL) читается на момент запроса из настроек.
+            modelProvider = { settingsRepository.imageModel.value },
+        )
+    }
     single<ImageRepository> { ImageRepositoryImpl(api = get()) }
     factoryOf(::GenerateImageUseCase)
     singleOf(::GenerationResultStore)

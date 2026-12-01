@@ -1,6 +1,7 @@
 package com.kmp.imagegeneratorapp.core.ui
 
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -25,13 +26,14 @@ import com.kmp.imagegeneratorapp.core.theme.GeniPicColors
 
 /**
  * Верхняя панель из макета:
- * [опц. кнопка слева] заголовок ... [Add (фиолетовая)] [Notification].
+ * [опц. кнопка слева] заголовок ... [Add (фиолетовая)] [Notification] [Settings].
  */
 @Composable
 fun GeniPicTopBar(
     title: String,
     onAddClick: (() -> Unit)? = null,
     onNotificationClick: (() -> Unit)? = null,
+    onSettingsClick: (() -> Unit)? = null,
     leading: @Composable (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -76,6 +78,22 @@ fun GeniPicTopBar(
                 background = Color.Transparent,
                 contentDescription = "Notifications",
             ) { AppIcon(AppIcons.Bell, null, tint = GeniPicColors.OnSurface, size = 24.dp) }
+        }
+        // Пункт меню Settings: иконка в правом верхнем углу после колокольчика.
+        if (onSettingsClick != null) {
+            Spacer(Modifier.width(8.dp))
+            HeaderActionButton(
+                onClick = onSettingsClick,
+                background = Color.Transparent,
+                contentDescription = "Settings",
+            ) {
+                androidx.compose.material3.Icon(
+                    imageVector = androidx.compose.material.icons.Icons.Rounded.Settings,
+                    contentDescription = null,
+                    tint = GeniPicColors.OnSurface,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
         }
     }
 }

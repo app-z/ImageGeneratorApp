@@ -72,6 +72,7 @@ fun GenerateRoute(
     onNavigateToResult: () -> Unit,
     onNavigateToNotifications: () -> Unit,
     onNavigateToDiscover: () -> Unit,
+    onNavigateToSettings: () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
 ) {
     val snackbar = remember { SnackbarHostState() }
@@ -99,6 +100,7 @@ fun GenerateRoute(
                 title = "GeniPic",
                 onAddClick = { viewModel.onEvent(GenerateEvent.AddClicked) },
                 onNotificationClick = { viewModel.onEvent(GenerateEvent.NotificationClicked) },
+                onSettingsClick = onNavigateToSettings,
             )
         },
         bottomBar = bottomBar,
@@ -338,7 +340,7 @@ private fun ApiKeyWarning() {
             .padding(12.dp),
     ) {
         Text(
-            text = "Cloud.ru API key is not set. Set CLOUD_RU_API_KEY or AppConfig.CLOUD_RU_API_KEY to generate images.",
+            text = "Cloud.ru API key is not set. Open Settings to set cloudRuApiKey, or provide CLOUD_RU_API_KEY.",
             style = MaterialTheme.typography.bodySmall,
             color = GeniPicColors.Gray1,
         )

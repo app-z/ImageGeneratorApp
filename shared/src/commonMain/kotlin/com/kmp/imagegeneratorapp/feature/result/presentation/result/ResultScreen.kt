@@ -54,6 +54,7 @@ fun ResultRoute(
     onNavigateBack: () -> Unit,
     onNavigateToNotifications: () -> Unit,
     onNavigateToDiscover: () -> Unit,
+    onNavigateToSettings: () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
 ) {
     val snackbar = remember { SnackbarHostState() }
@@ -76,6 +77,7 @@ fun ResultRoute(
                 title = "Result",
                 onAddClick = { onNavigateBack() },
                 onNotificationClick = { viewModel.onEvent(ResultEvent.NotificationClicked) },
+                onSettingsClick = onNavigateToSettings,
                 leading = {
                     HeaderActionButton(
                         onClick = { viewModel.onEvent(ResultEvent.DownloadClicked) },

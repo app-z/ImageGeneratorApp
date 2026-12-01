@@ -46,6 +46,7 @@ kotlin {
             implementation(libs.ktor.client.darwin)
         }
         androidMain.dependencies {
+            implementation(libs.androidx.security.crypto)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
             implementation(libs.koin.android)
@@ -78,6 +79,10 @@ kotlin {
 
             // Navigation
             implementation(libs.navigation.compose)
+
+            // Settings persistence (encrypted storage: EncryptedSharedPreferences / Keychain)
+            implementation(libs.multiplatform.settings)
+            implementation(libs.multiplatform.settings.test) // in-memory MapSettings (fallback)
 
             // Image loading
             implementation(libs.coil.compose)

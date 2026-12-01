@@ -59,6 +59,7 @@ fun DiscoverRoute(
     onNavigateToHome: () -> Unit = {},
     onNavigateToNotifications: () -> Unit,
     onNavigateToDiscover: () -> Unit = {},
+    onNavigateToSettings: () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
 ) {
     val snackbar = remember { SnackbarHostState() }
@@ -79,6 +80,7 @@ fun DiscoverRoute(
                 title = "Discover",
                 onAddClick = onNavigateToHome,
                 onNotificationClick = { viewModel.onEvent(DiscoverEvent.NotificationClicked) },
+                onSettingsClick = onNavigateToSettings,
             )
         },
         bottomBar = bottomBar,

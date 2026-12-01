@@ -19,6 +19,7 @@ import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.Generate
 import com.kmp.imagegeneratorapp.feature.notifications.presentation.notifications.NotificationsRoute
 import com.kmp.imagegeneratorapp.feature.onboarding.presentation.onboarding.OnboardingRoute
 import com.kmp.imagegeneratorapp.feature.result.presentation.result.ResultRoute
+import com.kmp.imagegeneratorapp.feature.settings.presentation.settings.SettingsRoute
 
 /** Точка входа приложения. MainFlow; Login/SignUp не входят в состав. */
 @Composable
@@ -56,6 +57,7 @@ fun App() {
                     onNavigateToResult = { navController.navigate(MainFlowRoute.RESULT) },
                     onNavigateToNotifications = { navController.navigateSingleTop(MainFlowRoute.NOTIFICATIONS) },
                     onNavigateToDiscover = { navController.navigateSingleTop(MainFlowRoute.DISCOVER) },
+                    onNavigateToSettings = { navController.navigateSingleTop(MainFlowRoute.SETTINGS) },
                     bottomBar = { GeniPicBottomNav(navController, selected = MainFlowRoute.HOME) },
                 )
             }
@@ -65,6 +67,7 @@ fun App() {
                     onNavigateBack = { navController.popBackStack() },
                     onNavigateToNotifications = { navController.navigateSingleTop(MainFlowRoute.NOTIFICATIONS) },
                     onNavigateToDiscover = { navController.navigateSingleTop(MainFlowRoute.DISCOVER) },
+                    onNavigateToSettings = { navController.navigateSingleTop(MainFlowRoute.SETTINGS) },
                     bottomBar = { GeniPicBottomNav(navController, selected = MainFlowRoute.HOME) },
                 )
             }
@@ -74,7 +77,14 @@ fun App() {
                     onNavigateToHome = { navController.navigateSingleTop(MainFlowRoute.HOME) },
                     onNavigateToNotifications = { },
                     onNavigateToDiscover = { navController.navigateSingleTop(MainFlowRoute.DISCOVER) },
+                    onNavigateToSettings = { navController.navigateSingleTop(MainFlowRoute.SETTINGS) },
                     bottomBar = { GeniPicBottomNav(navController, selected = MainFlowRoute.NOTIFICATIONS) },
+                )
+            }
+
+            composable(MainFlowRoute.SETTINGS) {
+                SettingsRoute(
+                    onNavigateBack = { navController.popBackStack() },
                 )
             }
 
@@ -86,6 +96,7 @@ fun App() {
                     onNavigateToHome = { navController.navigateSingleTop(MainFlowRoute.HOME) },
                     onNavigateToNotifications = { navController.navigateSingleTop(MainFlowRoute.NOTIFICATIONS) },
                     onNavigateToDiscover = { },
+                    onNavigateToSettings = { navController.navigateSingleTop(MainFlowRoute.SETTINGS) },
                     bottomBar = { GeniPicBottomNav(navController, selected = MainFlowRoute.DISCOVER) },
                 )
             }
