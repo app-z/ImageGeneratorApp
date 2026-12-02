@@ -24,6 +24,8 @@ class SettingsViewModel(
         SettingsUiState(
             cloudRuApiKey = repository.cloudRuApiKeyFlow.value,
             imageModel = repository.imageModel.value,
+            imageSource = repository.imageSource.value,
+            mlxServerBaseUrl = repository.mlxServerBaseUrl.value,
         )
     )
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
@@ -42,12 +44,24 @@ class SettingsViewModel(
                 _state.update { it.copy(imageModel = value) }
             }
         }
+        viewModelScope.launch {
+            repository.imageSource.collect { value ->
+                _state.update { it.copy(imageSource = value) }
+            }
+        }
+        viewModelScope.launch {
+            repository.mlxServerBaseUrl.collect { value ->
+                _state.update { it.copy(mlxServerBaseUrl = value) }
+            }
+        }
     }
 
     fun onEvent(event: SettingsEvent) {
         when (event) {
             is SettingsEvent.CloudRuApiKeyChanged -> repository.setCloudRuApiKey(event.value)
             is SettingsEvent.ImageModelChanged -> repository.setImageModel(event.value)
+            is SettingsEvent.ImageSourceChanged -> repository.setImageSource(event.value)
+            is SettingsEvent.MlxServerBaseUrlChanged -> repository.setMlxServerBaseUrl(event.value)
             SettingsEvent.BackClicked -> emit(SettingsEffect.NavigateBack)
         }
     }

@@ -1,5 +1,6 @@
 package com.kmp.imagegeneratorapp.feature.settings.domain.repository
 
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.ImageSource
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -21,4 +22,20 @@ interface SettingsRepository {
 
     /** Задать название модели IMAGE_MODEL. */
     fun setImageModel(value: String)
+
+    /** Выбранный источник генерации изображений (gemini / ollama / mlx). */
+    val imageSource: StateFlow<ImageSource>
+
+    /** Задать источник генерации изображений. */
+    fun setImageSource(value: ImageSource)
+
+    /**
+     * Базовый URL OpenAI-совместимого API mlx-server
+     * ([com.kmp.imagegeneratorapp.feature.imagegeneration.data.mlxserver.MlxServerImageGenerationDataSource]).
+     * По умолчанию [com.kmp.imagegeneratorapp.feature.imagegeneration.data.mlxserver.MlxServerConfig.DEFAULT_BASE_URL].
+     */
+    val mlxServerBaseUrl: StateFlow<String>
+
+    /** Задать базовый URL mlx-server. */
+    fun setMlxServerBaseUrl(value: String)
 }

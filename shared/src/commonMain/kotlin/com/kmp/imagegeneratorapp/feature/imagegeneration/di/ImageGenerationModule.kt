@@ -9,8 +9,12 @@ import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.repository.Image
 import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.usecase.GenerateImageUseCase
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.qualifier.named
 import org.koin.dsl.bind
 import org.koin.dsl.module
+
+/** Koin-квалификатор существующего Gemini-бэкенда (код Gemini не изменён). */
+val GEMINI_BACKEND = named("gemini")
 
 /** Koin-модуль фичи image-generation (см. skill kmp-feature, шаг 4). */
 val imageGenerationModule = module {
@@ -24,7 +28,10 @@ val imageGenerationModule = module {
             modelProvider = { settingsRepository.imageModel.value },
         )
     }
-    single<ImageRepository> { ImageRepositoryImpl(api = get()) }
+    // Gemini-бэкенд: класс ImageRepositoryImpl НЕ изменён, регистрируется под квалификатором.
+    // Неквалифицированный ImageRepository предоставляет imageSourceModule (ImageSourceRouter).
+    single<ImageRepositoryImpl> { ImageRepositoryImpl(api = get()) }
+    single<ImageRepository>(GEMINI_BACKEND) { get<ImageRepositoryImpl>() }
     factoryOf(::GenerateImageUseCase)
     singleOf(::GenerationResultStore)
 }

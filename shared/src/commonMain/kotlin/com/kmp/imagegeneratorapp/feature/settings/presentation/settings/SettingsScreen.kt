@@ -29,6 +29,8 @@ import com.kmp.imagegeneratorapp.core.ui.GeniPicScaffold
 import com.kmp.imagegeneratorapp.core.ui.GeniPicTopBar
 import com.kmp.imagegeneratorapp.core.ui.HeaderActionButton
 import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
+import com.kmp.imagegeneratorapp.feature.imagegeneration.data.mlxserver.MlxServerConfig
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.ImageSource
 import com.kmp.imagegeneratorapp.feature.settings.presentation.settings.SettingsContract.SettingsEffect
 import com.kmp.imagegeneratorapp.feature.settings.presentation.settings.SettingsContract.SettingsEvent
 import com.kmp.imagegeneratorapp.feature.settings.presentation.settings.SettingsContract.SettingsUiState
@@ -92,38 +94,107 @@ fun SettingsScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 18.dp, vertical = 8.dp),
     ) {
+        // cloudRuApiKey нужен только для источника Gemini (Cloud.ru); скрыт для ollama / mlx.
+        if (state.imageSource == ImageSource.GEMINI) {
+            Text(
+                text = "cloudRuApiKey",
+                style = MaterialTheme.typography.titleMedium,
+                color = GeniPicColors.OnSurface,
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = state.cloudRuApiKey,
+                onValueChange = { onEvent(SettingsEvent.CloudRuApiKeyChanged(it)) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                label = { Text("cloudRuApiKey") },
+                placeholder = { Text("Cloud.ru API key") },
+                supportingText = { Text("API-ключ Cloud.ru (Key Secret сервисного аккаунта)") },
+            )
+
+            Spacer(Modifier.height(24.dp))
+        }
+
+        // IMAGE_MODEL не используется mlx-бэкендом; скрыт при выборе mlx.
+        if (state.imageSource != ImageSource.MLX) {
+            Text(
+                text = "IMAGE_MODEL",
+                style = MaterialTheme.typography.titleMedium,
+                color = GeniPicColors.OnSurface,
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = state.imageModel,
+                onValueChange = { onEvent(SettingsEvent.ImageModelChanged(it)) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                label = { Text("IMAGE_MODEL") },
+                placeholder = { Text("Model name") },
+                supportingText = { Text("Название модели генерации изображений") },
+            )
+
+            Spacer(Modifier.height(24.dp))
+        }
+
+        // baseUrl mlx-server показывается только при выборе mlx; над кнопками выбора источника.
+        if (state.imageSource == ImageSource.MLX) {
+            Text(
+                text = "baseUrl",
+                style = MaterialTheme.typography.titleMedium,
+                color = GeniPicColors.OnSurface,
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = state.mlxServerBaseUrl,
+                onValueChange = { onEvent(SettingsEvent.MlxServerBaseUrlChanged(it)) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                label = { Text("baseUrl") },
+                placeholder = { Text(MlxServerConfig.DEFAULT_BASE_URL) },
+                supportingText = { Text("Базовый URL OpenAI-совместимого API mlx-server") },
+            )
+
+            Spacer(Modifier.height(24.dp))
+        }
+
+        ImageSourceSelector(
+            selected = state.imageSource,
+            onSelected = { onEvent(SettingsEvent.ImageSourceChanged(it)) },
+        )
+    }
+}
+
+/** Переключатель источника генерации: Gemini / Ollama / mlx-server. */
+@Composable
+fun ImageSourceSelector(
+    selected: ImageSource,
+    onSelected: (ImageSource) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "cloudRuApiKey",
+            text = "Image source",
             style = MaterialTheme.typography.titleMedium,
             color = GeniPicColors.OnSurface,
         )
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-            value = state.cloudRuApiKey,
-            onValueChange = { onEvent(SettingsEvent.CloudRuApiKeyChanged(it)) },
+        androidx.compose.foundation.layout.Row(
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            label = { Text("cloudRuApiKey") },
-            placeholder = { Text("Cloud.ru API key") },
-            supportingText = { Text("API-ключ Cloud.ru (Key Secret сервисного аккаунта)") },
-        )
-
-        Spacer(Modifier.height(24.dp))
-
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+        ) {
+            ImageSource.entries.forEach { source ->
+                androidx.compose.material3.FilterChip(
+                    selected = selected == source,
+                    onClick = { onSelected(source) },
+                    label = { Text(source.label) },
+                )
+            }
+        }
+        Spacer(Modifier.height(4.dp))
         Text(
-            text = "IMAGE_MODEL",
-            style = MaterialTheme.typography.titleMedium,
+            text = selected.description,
+            style = MaterialTheme.typography.bodySmall,
             color = GeniPicColors.OnSurface,
-        )
-        Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-            value = state.imageModel,
-            onValueChange = { onEvent(SettingsEvent.ImageModelChanged(it)) },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            label = { Text("IMAGE_MODEL") },
-            placeholder = { Text("Model name") },
-            supportingText = { Text("Название модели генерации изображений") },
         )
     }
 }

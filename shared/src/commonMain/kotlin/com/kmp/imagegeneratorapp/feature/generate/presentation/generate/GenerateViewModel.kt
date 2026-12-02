@@ -7,6 +7,7 @@ import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.Generate
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateEvent
 import com.kmp.imagegeneratorapp.feature.generate.presentation.generate.GenerateContract.GenerateUiState
 import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.GenerationResultStore
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.ImageSource
 import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.ImageGenerationRequest
 import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.usecase.GenerateImageUseCase
 import com.kmp.imagegeneratorapp.feature.notifications.domain.model.NotificationItem
@@ -20,6 +21,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -33,7 +35,7 @@ class GenerateViewModel(
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
-        GenerateUiState(apiKeyMissing = settingsRepository.cloudRuApiKeyFlow.value.isBlank())
+        GenerateUiState(apiKeyMissing = apiKeyMissing(settingsRepository.imageSource.value, settingsRepository.cloudRuApiKeyFlow.value))
     )
     val state: StateFlow<GenerateUiState> = _state.asStateFlow()
 
@@ -41,11 +43,14 @@ class GenerateViewModel(
     val effects = _effects.receiveAsFlow()
 
     init {
-        // Ключ может быть задан в Settings во время работы приложения.
+        // Ключ может быть задан в Settings во время работы приложения;
+        // предупреждение о ключе Cloud.ru актуально только для источника Gemini.
         viewModelScope.launch {
-            settingsRepository.cloudRuApiKeyFlow.collect { key ->
-                _state.update { it.copy(apiKeyMissing = key.isBlank()) }
-            }
+            combine(
+                settingsRepository.cloudRuApiKeyFlow,
+                settingsRepository.imageSource,
+            ) { key, source -> apiKeyMissing(source, key) }
+                .collect { missing -> _state.update { it.copy(apiKeyMissing = missing) } }
         }
     }
 
@@ -101,3 +106,6 @@ class GenerateViewModel(
         viewModelScope.launch { _effects.trySend(effect) }
     }
 }
+
+private fun apiKeyMissing(source: ImageSource, key: String): Boolean =
+    source == ImageSource.GEMINI && key.isBlank()
