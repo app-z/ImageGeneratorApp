@@ -41,6 +41,9 @@ import com.kmp.imagegeneratorapp.core.ui.GeniPicScaffold
 import com.kmp.imagegeneratorapp.core.ui.GeniPicTopBar
 import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
 import com.kmp.imagegeneratorapp.feature.gallery.domain.model.GalleryItem
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.ArtStyle
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.AspectRatio
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.GeneratedImage
 import com.kmp.imagegeneratorapp.feature.gallery.presentation.gallery.GalleryContract.GalleryEffect
 import com.kmp.imagegeneratorapp.feature.gallery.presentation.gallery.GalleryContract.GalleryEvent
 import com.kmp.imagegeneratorapp.feature.gallery.presentation.gallery.GalleryContract.GalleryUiState
@@ -155,5 +158,41 @@ private fun GalleryCard(item: GalleryItem, onShare: () -> Unit) {
                 ) { Text("Share", style = MaterialTheme.typography.labelMedium) }
             }
         }
+    }
+}
+
+@androidx.compose.ui.tooling.preview.Preview
+@Composable
+fun GalleryScreenPreview() {
+    com.kmp.imagegeneratorapp.core.theme.GeniPicTheme {
+        GalleryScreen(
+            state = GalleryUiState(
+                items = listOf(
+                    GalleryItem(
+                        id = "1",
+                        image = GeneratedImage(
+                            bytes = byteArrayOf(),
+                            prompt = "a cute panda wearing sunglasses",
+                            fullPrompt = "a cute panda wearing sunglasses",
+                            artStyle = ArtStyle.NO_STYLE,
+                            aspectRatio = AspectRatio.DEFAULT,
+                            model = "genipic",
+                        ),
+                    ),
+                    GalleryItem(
+                        id = "2",
+                        image = GeneratedImage(
+                            bytes = byteArrayOf(),
+                            prompt = "Simple halloween outline, spooky and cute, minimalistic",
+                            fullPrompt = "Simple halloween outline, spooky and cute, minimalistic",
+                            artStyle = ArtStyle.ARTISTIC,
+                            aspectRatio = AspectRatio.RATIO_1_1,
+                            model = "genipic",
+                        ),
+                    ),
+                ),
+            ),
+            onEvent = {},
+        )
     }
 }

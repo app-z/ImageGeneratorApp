@@ -40,6 +40,8 @@ import com.kmp.imagegeneratorapp.core.ui.GeniPicScaffold
 import com.kmp.imagegeneratorapp.core.ui.GeniPicTopBar
 import com.kmp.imagegeneratorapp.core.ui.HeaderActionButton
 import com.kmp.imagegeneratorapp.core.ui.ObserveAsEvents
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.ArtStyle
+import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.AspectRatio
 import com.kmp.imagegeneratorapp.feature.imagegeneration.domain.model.GeneratedImage
 import com.kmp.imagegeneratorapp.feature.result.presentation.result.ResultContract.ResultEffect
 import com.kmp.imagegeneratorapp.feature.result.presentation.result.ResultContract.ResultEvent
@@ -203,6 +205,26 @@ private fun PromptBox(text: String) {
                 fontSize = 13.sp,
             ),
             color = GeniPicColors.OnSurface,
+        )
+    }
+}
+
+@androidx.compose.ui.tooling.preview.Preview
+@Composable
+fun ResultScreenPreview() {
+    com.kmp.imagegeneratorapp.core.theme.GeniPicTheme {
+        ResultScreen(
+            state = ResultUiState(
+                image = GeneratedImage(
+                    bytes = byteArrayOf(),
+                    prompt = "a cute panda wearing sunglasses",
+                    fullPrompt = "a cute panda wearing sunglasses, 3D render, volumetric lighting, octane render",
+                    artStyle = ArtStyle.THREE_D,
+                    aspectRatio = AspectRatio.DEFAULT,
+                    model = "genipic",
+                ),
+            ),
+            onEvent = {},
         )
     }
 }

@@ -183,3 +183,38 @@ private fun discoverDrawable(name: String) = when (name) {
     "discover_3" -> Res.drawable.discover_3
     else -> Res.drawable.discover_1
 }
+
+@androidx.compose.ui.tooling.preview.Preview
+@Composable
+fun DiscoverScreenPreview() {
+    com.kmp.imagegeneratorapp.core.theme.GeniPicTheme {
+        DiscoverScreen(
+            state = DiscoverUiState(
+                items = listOf(
+                    DiscoverItem(
+                        id = "1",
+                        imageDrawable = "discover_1",
+                        author = "@mickpowm",
+                        prompt = "Simple halloween outline, spooky and cute, minimalistic",
+                        filters = setOf(DiscoverFilter.EDITORS_CHOICE, DiscoverFilter.TRENDING),
+                    ),
+                    DiscoverItem(
+                        id = "2",
+                        imageDrawable = "discover_2",
+                        author = "@mickpowm",
+                        prompt = "Discribe about \"inspiring Butterfly to dream of flying high in the sky\"",
+                        filters = setOf(DiscoverFilter.TOP_PICKS, DiscoverFilter.TRENDING),
+                    ),
+                    DiscoverItem(
+                        id = "3",
+                        imageDrawable = "discover_3",
+                        author = "@mickpowm",
+                        prompt = "Simple halloween outline, spooky and cute, minimalistic",
+                        filters = setOf(DiscoverFilter.EDITORS_CHOICE, DiscoverFilter.TRENDING),
+                    ),
+                ),
+            ),
+            onEvent = {},
+        )
+    }
+}
